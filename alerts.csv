@@ -1,0 +1,2 @@
+city,w,platform,app_version,payment_method,attempts,failed,rate
+Kolkata,21,android,7.4.0,UPI,940,606.0,0.6446808510638298

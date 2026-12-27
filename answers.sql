@@ -1,0 +1,15 @@
+SELECT sum(gmv) gmv FROM weekly;
+SELECT count(distinct restaurant_id) advertisers FROM weekly WHERE clicks>0;
+SELECT sum(clicks)/sum(served) ctr,sum(clicks)/sum(viewable) viewable_ctr FROM weekly;
+SELECT sum(converted)/sum(clicks) cvr,sum(attributed)/sum(clicks) orders_per_click FROM weekly;
+SELECT sum(spend) spend FROM weekly;
+SELECT sum(revenue)/sum(spend) roas,sum(revenue) attributed_gmv FROM weekly;
+SELECT city,sum(clicks)/sum(served) ctr FROM weekly GROUP BY city ORDER BY ctr DESC LIMIT 1;
+SELECT cuisine,sum(converted)/sum(clicks) cvr FROM weekly GROUP BY cuisine ORDER BY cvr DESC LIMIT 1;
+SELECT advertiser,sum(gmv)/sum(delivered) aov FROM weekly WHERE postlaunch GROUP BY advertiser ORDER BY advertiser DESC;
+WITH x AS (SELECT w,sum(gmv) g,lag(sum(gmv)) over(order by w) prev FROM weekly WHERE city='Kolkata' GROUP BY w) SELECT *,g-prev delta,g/prev-1 change_pct_fraction FROM x ORDER BY g LIMIT 1;
+SELECT sum(cancelled)/sum(attempts) cancelled_share,sum(failed)/sum(attempts) failed_share FROM weekly;
+SELECT restaurant_id,name,sum(spend) spend FROM weekly GROUP BY ALL ORDER BY spend DESC LIMIT 1;
+WITH r AS (SELECT restaurant_id,sum(spend) s,row_number() over(order by sum(spend) desc,restaurant_id) rn,count(*) over() n FROM weekly WHERE advertiser GROUP BY restaurant_id) SELECT max(ceil(n*.1)) top_n,sum(s) filter(where rn<=ceil(n*.1))/sum(s) spend_share FROM r;
+WITH x AS (SELECT w,sum(gmv) g,lag(sum(gmv)) over(order by w) prev FROM weekly GROUP BY w) SELECT *,g-prev delta,g/prev-1 change_pct_fraction FROM x WHERE w=21;
+SELECT count(distinct customer_id) customers_24h,(SELECT count(distinct customer_id) FROM orders JOIN clicks USING(restaurant_id,customer_id) WHERE status='delivered' AND order_ts>=click_ts) any_later FROM matches;
