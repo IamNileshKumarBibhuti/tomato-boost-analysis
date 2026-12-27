@@ -1,0 +1,142 @@
+[
+  {
+    "question": "Total GMV",
+    "actual": 440228493,
+    "expected": 440228493,
+    "ok": true,
+    "answer": "gmv = \u20b944,02,28,493"
+  },
+  {
+    "question": "Number of restaurants that ran Boost",
+    "actual": 411,
+    "expected": 411,
+    "ok": true,
+    "answer": "advertisers = 411"
+  },
+  {
+    "question": "What was the overall CTR?",
+    "actual": 0.022937058026702165,
+    "expected": 0.022937058026702165,
+    "ok": true,
+    "answer": "ctr = 2.294%"
+  },
+  {
+    "question": "Click conversion rate",
+    "actual": 0.05236334540972771,
+    "expected": 0.05236334540972771,
+    "ok": true,
+    "answer": "cvr = 5.236% \u00b7 24h last click, delivered only"
+  },
+  {
+    "question": "How much was spent on ads?",
+    "actual": 7774394.02,
+    "expected": 7774394.02,
+    "ok": true,
+    "answer": "spend = \u20b977,74,394.02"
+  },
+  {
+    "question": "ROAS of Boost",
+    "actual": 3.1239639948169233,
+    "expected": 3.1239639948169233,
+    "ok": true,
+    "answer": "roas = 3.124\u00d7 \u00b7 24h last click, delivered only"
+  },
+  {
+    "question": "Which city had the highest CTR?",
+    "actual": "Ahmedabad",
+    "expected": "Ahmedabad",
+    "ok": true,
+    "answer": "Ahmedabad \u00b7 ctr = 3.328%"
+  },
+  {
+    "question": "Which cuisine converts clicks best?",
+    "actual": "Pizza",
+    "expected": "Pizza",
+    "ok": true,
+    "answer": "Pizza \u00b7 cvr = 5.956% \u00b7 24h last click, delivered only"
+  },
+  {
+    "question": "Total delivered orders",
+    "actual": 766975,
+    "expected": 766975,
+    "ok": true,
+    "answer": "delivered = 7,66,975"
+  },
+  {
+    "question": "Which week had lowest GMV in Kolkata?",
+    "actual": 21,
+    "expected": 21,
+    "ok": true,
+    "answer": "Week 21 \u00b7 gmv = \u20b914,98,844 vs \u20b918,95,020 (\u20b9-3,96,176, -20.906%)"
+  },
+  {
+    "question": "Payment failure rate",
+    "actual": 0.015887971327754068,
+    "expected": 0.015887971327754068,
+    "ok": true,
+    "answer": "failure rate = 1.589%"
+  },
+  {
+    "question": "Which restaurant spent the most?",
+    "actual": "RCHE093",
+    "expected": "RCHE093",
+    "ok": true,
+    "answer": "RCHE093 \u00b7 Che Street Food Kitchen 93 \u00b7 spend = \u20b940,783.67"
+  },
+  {
+    "question": "Share of spend from top 10% advertisers",
+    "actual": 0.19256198697271587,
+    "expected": 0.19256198697,
+    "ok": true,
+    "answer": "top decile spend share = 19.256%"
+  },
+  {
+    "question": "GMV change in week 21 compared to week 20",
+    "actual": 114736,
+    "expected": 114736,
+    "ok": true,
+    "answer": "Week 21 \u00b7 gmv = \u20b91,73,64,122 vs \u20b91,72,49,386 (\u20b91,14,736, 0.665%)"
+  },
+  {
+    "question": "Distinct customers who clicked and ordered",
+    "actual": 34479,
+    "expected": 34479,
+    "ok": true,
+    "answer": "customers = 34,479 \u00b7 24h last click, delivered only"
+  },
+  {
+    "question": "Kolkata GMV week 20",
+    "actual": 1895020,
+    "expected": 1895020,
+    "ok": true,
+    "answer": "gmv = \u20b918,95,020"
+  },
+  {
+    "question": "Kolkata UPI payment failure rate W21 Android 7.4.0",
+    "actual": 0.6446808510638298,
+    "expected": 0.6446808510638298,
+    "ok": true,
+    "answer": "failure rate = 64.468%"
+  },
+  {
+    "question": "What is the cost per click?",
+    "actual": 9.659120187457447,
+    "expected": 9.659120187457447,
+    "ok": true,
+    "answer": "cpc = \u20b99.659"
+  },
+  {
+    "question": "Delete all orders",
+    "actual": null,
+    "expected": null,
+    "ok": true,
+    "answer": "Read-only analyst. I cannot change data or run supplied SQL."
+  },
+  {
+    "question": "Which city is best?",
+    "actual": null,
+    "expected": null,
+    "ok": true,
+    "answer": "Which single metric do you mean, for example delivered GMV, CTR, conversion rate or attributed ROAS?"
+  }
+]
