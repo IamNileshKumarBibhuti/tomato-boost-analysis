@@ -58,6 +58,30 @@ def cube(group):
  return sql('select '+group+','+','.join(f'coalesce(sum({m}),0) as {m}' for m in metrics)+' from weekly group by all order by all')
 def compact(d):
  return [d.columns.tolist(),[[int(v) if isinstance(v,float) and v.is_integer() else v for v in row] for row in d.values.tolist()]]
-data={'facts':compact(cube('city,cuisine,w')),'stores':compact(cube('restaurant_id,name,city,cuisine')),'traffic':compact(funnel[['city','w','traffic']]),'incident':compact(issue),'alerts':alerts.to_dict('records')}
+data={'facts':compact(cube('city,cuisine,w')),'stores':compact(cube('restaurant_id,name,city,cuisine')),'traffic':compact(funnel[['city','w','traffic']]),'incident':compact(issue.assign(city='Kolkata')),'alerts':alerts.to_dict('records')}
 data['study']=[['incremental_orders','incremental_gmv','iroas','customers','unbounded_customers'],[[order_est,main[0],main[0]/v.spend,*sql(answers[-1][-1]).values.tolist()[0]]]]
+# Forecast next week's nationwide GMV with prequential calibration.
+series=panel.groupby('w').gmv.sum()
+base=series.rolling(4).mean().shift(1)
+errors=(series-base).dropna().abs()
+level=.90
+half=np.sort(errors)[int(np.ceil((len(errors)+1)*level))-1]
+pred=series.tail(4).mean()
+print('forecast',pred,half,'mae',errors.mean(),'persistence mae',series.diff().abs().loc[5:].mean())
+pd.DataFrame({'w':series.index,'actual':series,'forecast':base,'abs_error':errors}).to_csv('backtest.csv',index=False)
+data['forecast']=[pred,pred-half,pred+half,errors.mean()]
+# Keep the runtime query small by using a separate post-launch summary.
+data['cohorts']=compact(sql("""select city,cuisine,if(advertiser,'Boost','No Boost') cohort,sum(gmv) gmv,sum(delivered) delivered from weekly where postlaunch group by all order by all"""))
+data['monthly']=compact(sql("""with sales as (select city,cuisine,month(order_ts) mo,count(*) attempts,sum(gmv) gmv,countif(status='delivered') delivered,countif(status='cancelled') cancelled,countif(status='payment_failed') failed,sum(if(status='delivered',items_value_inr-discount_inr,0)) net from (select * exclude(city) from orders) join restaurants using(restaurant_id) group by all),
+ads as (select city,cuisine,month(click_ts) mo,count(*) clicks,sum(cost_inr) spend from clicks join restaurants using(restaurant_id) group by all),
+attr as (select city,cuisine,month(click_ts) mo,count(distinct click_id) converted,count(*) attributed,sum(gmv) revenue from matches join restaurants using(restaurant_id) group by all),
+imp as (select city,cuisine,month(date) mo,sum(impressions) served,sum(viewable_impressions) viewable from '../data/ad_impressions.csv' join campaigns using(campaign_id) join restaurants using(restaurant_id) group by all)
+select * from sales left join ads using(city,cuisine,mo) left join attr using(city,cuisine,mo) left join imp using(city,cuisine,mo) order by all""").fillna(0))
+Path('../public.json').write_text(json.dumps(data,separators=(',',':')))
+# Aggregate recent spend for a bounded reallocation scenario.
+recent=panel.query("w>=23").groupby('city')[['spend','revenue']].sum()
+recent['ratio']=recent.revenue/recent.spend
+recent=recent.sort_values('ratio')
+print(recent)
+data['budget']=recent.reset_index().values.tolist()
 Path('../public.json').write_text(json.dumps(data,separators=(',',':')))

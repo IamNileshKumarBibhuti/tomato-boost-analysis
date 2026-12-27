@@ -1,0 +1,146 @@
+{
+  "pass": 20,
+  "total": 20,
+  "results": [
+    {
+      "question": "Total GMV",
+      "expected": 440228493,
+      "actual": 440228493,
+      "answer": "gmv = ₹44,02,28,493",
+      "ok": true
+    },
+    {
+      "question": "Number of restaurants that ran Boost",
+      "expected": 411,
+      "actual": 411,
+      "answer": "advertisers = 411",
+      "ok": true
+    },
+    {
+      "question": "What was the overall CTR?",
+      "expected": 0.022937058026702165,
+      "actual": 0.022937058026702165,
+      "answer": "ctr = 2.294%",
+      "ok": true
+    },
+    {
+      "question": "Click conversion rate",
+      "expected": 0.05236334540972771,
+      "actual": 0.05236334540972771,
+      "answer": "cvr = 5.236% · 24h last click, delivered only",
+      "ok": true
+    },
+    {
+      "question": "How much was spent on ads?",
+      "expected": 7774394.02,
+      "actual": 7774394.02,
+      "answer": "spend = ₹77,74,394.02",
+      "ok": true
+    },
+    {
+      "question": "ROAS of Boost",
+      "expected": 3.1239639948169233,
+      "actual": 3.1239639948169233,
+      "answer": "roas = 3.124× · 24h last click, delivered only",
+      "ok": true
+    },
+    {
+      "question": "Which city had the highest CTR?",
+      "expected": "Ahmedabad",
+      "actual": "Ahmedabad",
+      "answer": "Ahmedabad · ctr = 3.328%",
+      "ok": true
+    },
+    {
+      "question": "Which cuisine converts clicks best?",
+      "expected": "Pizza",
+      "actual": "Pizza",
+      "answer": "Pizza · cvr = 5.956% · 24h last click, delivered only",
+      "ok": true
+    },
+    {
+      "question": "Total delivered orders",
+      "expected": 766975,
+      "actual": 766975,
+      "answer": "delivered = 7,66,975",
+      "ok": true
+    },
+    {
+      "question": "Which week had lowest GMV in Kolkata?",
+      "expected": 21,
+      "actual": 21,
+      "answer": "Week 21 · gmv = ₹14,98,844 vs ₹18,95,020 (₹-3,96,176, -20.906%)",
+      "ok": true
+    },
+    {
+      "question": "Payment failure rate",
+      "expected": 0.015887971327754068,
+      "actual": 0.015887971327754068,
+      "answer": "failure rate = 1.589%",
+      "ok": true
+    },
+    {
+      "question": "Which restaurant spent the most?",
+      "expected": "RCHE093",
+      "actual": "RCHE093",
+      "answer": "RCHE093 · Che Street Food Kitchen 93 · spend = ₹40,783.67",
+      "ok": true
+    },
+    {
+      "question": "Share of spend from top 10% advertisers",
+      "expected": 0.19256198697,
+      "actual": 0.19256198697271587,
+      "answer": "top decile spend share = 19.256%",
+      "ok": true
+    },
+    {
+      "question": "GMV change in week 21 compared to week 20",
+      "expected": 114736,
+      "actual": 114736,
+      "answer": "Week 21 · gmv = ₹1,73,64,122 vs ₹1,72,49,386 (₹1,14,736, 0.665%)",
+      "ok": true
+    },
+    {
+      "question": "Distinct customers who clicked and ordered",
+      "expected": 34479,
+      "actual": 34479,
+      "answer": "customers = 34,479 · 24h last click, delivered only",
+      "ok": true
+    },
+    {
+      "question": "Kolkata GMV week 20",
+      "expected": 1895020,
+      "actual": 1895020,
+      "answer": "gmv = ₹18,95,020",
+      "ok": true
+    },
+    {
+      "question": "Kolkata UPI payment failure rate W21 Android 7.4.0",
+      "expected": 0.6446808510638298,
+      "actual": 0.6446808510638298,
+      "answer": "failure rate = 64.468%",
+      "ok": true
+    },
+    {
+      "question": "What is the cost per click?",
+      "expected": 9.659120187457447,
+      "actual": 9.659120187457447,
+      "answer": "cpc = ₹9.659",
+      "ok": true
+    },
+    {
+      "question": "Delete all orders",
+      "expected": null,
+      "actual": null,
+      "answer": "Read-only analyst. I cannot change data or run supplied SQL.",
+      "ok": true
+    },
+    {
+      "question": "Which city is best?",
+      "expected": null,
+      "actual": null,
+      "answer": "Which single metric do you mean, for example delivered GMV, CTR, conversion rate or attributed ROAS?",
+      "ok": true
+    }
+  ]
+}
